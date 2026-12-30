@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Taylor Avenue — Official Website</title>
-  <meta name="description" content="Official website of Taylor Avenue — indie rock from Plymouth, Massachusetts. Stream Midnight on Taylor, explore 2027 tour dates, and get in touch for booking." />
+  <meta name="description" content="Official website of Taylor Avenue from Plymouth, Massachusetts. Raw '90s grunge energy with a modern alternative edge. Stream You Make Me a Fool, watch live sessions on YouTube, and follow @_taylorave." />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,14 +30,22 @@
 
       <nav class="nav-desktop" aria-label="Primary Navigation">
         <a href="#music">Music</a>
+        <a href="#videos">YouTube</a>
         <a href="#gallery">Instagram</a>
-        <a href="#tour">Tour</a>
+        <a href="#shows">Shows</a>
         <a href="#about">The Band</a>
         <a href="#contact">Booking</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#music" class="btn btn-sm btn-accent">Listen Now</a>
+        <a
+          href="https://open.spotify.com/track/777zx497UN44gynnDi7W3t"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-accent"
+        >
+          Listen on Spotify
+        </a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
@@ -50,11 +58,19 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-inner">
       <a href="#music" class="mobile-link">Music</a>
+      <a href="#videos" class="mobile-link">YouTube</a>
       <a href="#gallery" class="mobile-link">Instagram</a>
-      <a href="#tour" class="mobile-link">Tour Dates</a>
+      <a href="#shows" class="mobile-link">Shows</a>
       <a href="#about" class="mobile-link">The Band</a>
-      <a href="#contact" class="mobile-link">Booking &amp; Contact</a>
-      <a href="#newsletter" class="btn btn-accent mobile-cta">Join Street Team</a>
+      <a href="#contact" class="mobile-link">Booking</a>
+      <a
+        href="https://open.spotify.com/track/777zx497UN44gynnDi7W3t"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-accent mobile-cta"
+      >
+        Stream You Make Me a Fool
+      </a>
     </div>
   </div>
 
@@ -82,40 +98,59 @@
           </h1>
 
           <p class="hero-subtitle">
-            Salt air, warm tube amps, and east coast indie rock born on Taylor Avenue in Plymouth, Massachusetts.
+            Named after Taylor Ave in Plymouth, Massachusetts—encapsulating the raw energy and rebellious spirit of the early '90s grunge scene with a modern alternative edge.
           </p>
 
           <div class="hero-cta-group">
             <a href="#music" class="btn btn-accent btn-lg">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-              Stream the Album
+              Stream "You Make Me a Fool"
             </a>
-            <a href="#tour" class="btn btn-ghost btn-lg">
-              2027 Tour Dates
+            <a href="#videos" class="btn btn-ghost btn-lg">
+              Watch on YouTube
             </a>
           </div>
         </div>
 
-        <!-- Floating Hero Audio Preview Bar -->
-        <div class="hero-player" role="region" aria-label="Featured track preview">
-          <button class="play-circle" id="hero-play-btn" aria-label="Play featured track Midnight on Taylor">
-            <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-            <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-          </button>
+        <!-- Floating Hero Single Card -->
+        <div class="hero-player" role="region" aria-label="Featured single You Make Me a Fool">
+          <a
+            href="#music"
+            class="play-circle"
+            aria-label="Listen to You Make Me a Fool"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </a>
 
           <div class="hero-player-meta">
-            <span class="mono-label">FEATURED PREVIEW</span>
+            <span class="mono-label">LATEST SINGLE &bull; OUT NOW</span>
             <div class="hero-track-row">
-              <strong id="hero-track-title">01. Streetlight Static</strong>
-              <span class="mono-time" id="hero-track-time">0:00 / 3:42</span>
+              <strong>You Make Me a Fool</strong>
+              <span class="mono-time">Taylor Avenue</span>
             </div>
-            <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" id="hero-progress-fill"></div>
+            <div class="hero-quick-links">
+              <a
+                href="https://open.spotify.com/track/777zx497UN44gynnDi7W3t"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Spotify &rarr;
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=ksnKhZMF3i8"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube &rarr;
+              </a>
+              <a
+                href="https://music.youtube.com/playlist?list=OLAK5uy_kmou3h64e7XCaG6l-l03rqM0JQncqIGPY"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YT Music &rarr;
+              </a>
             </div>
-          </div>
-
-          <div class="eq-bars" id="hero-eq" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
           </div>
         </div>
       </div>
@@ -126,94 +161,236 @@
       </a>
     </section>
 
-    <!-- Streaming Ticker / Platform Strip -->
-    <section class="platform-strip" aria-label="Streaming platforms">
+    <!-- Streaming & Social Strip -->
+    <section class="platform-strip" aria-label="Official platforms">
       <div class="container platform-strip-inner">
-        <span class="mono-label">STREAM EVERYWHERE</span>
+        <span class="mono-label">LISTEN &amp; FOLLOW</span>
         <div class="platform-links">
-          <a href="#music" class="platform-pill" data-platform="Spotify">Spotify</a>
-          <a href="#music" class="platform-pill" data-platform="Apple Music">Apple Music</a>
-          <a href="#music" class="platform-pill" data-platform="YouTube Music">YouTube</a>
-          <a href="#music" class="platform-pill" data-platform="Bandcamp">Bandcamp</a>
-          <a href="#music" class="platform-pill" data-platform="Vinyl LP">Vinyl LP</a>
+          <a
+            href="https://open.spotify.com/track/777zx497UN44gynnDi7W3t"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="platform-pill"
+          >
+            Spotify
+          </a>
+          <a
+            href="https://www.youtube.com/@Taylorave-Band"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="platform-pill"
+          >
+            YouTube (@Taylorave-Band)
+          </a>
+          <a
+            href="https://music.youtube.com/playlist?list=OLAK5uy_kmou3h64e7XCaG6l-l03rqM0JQncqIGPY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="platform-pill"
+          >
+            YouTube Music
+          </a>
+          <a
+            href="https://www.instagram.com/_taylorave/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="platform-pill"
+          >
+            Instagram (@_taylorave)
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Music / Album Section -->
+    <!-- Music Section (Real Spotify Embed + Release Info) -->
     <section class="section music-section" id="music">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">DISCOGRAPHY &bull; 2026 LP</span>
-            <h2 class="section-title">Midnight on <em>Taylor</em></h2>
+            <span class="section-kicker">OFFICIAL RELEASE &bull; ORIGINAL MUSIC</span>
+            <h2 class="section-title">You Make Me <em>a Fool</em></h2>
           </div>
           <p class="section-lead">
-            Recorded live to two-inch tape over eleven rainy nights. Six tracks of driving guitars, analog synths, and stories from the last train home.
+            Stream Taylor Avenue's original track right here via Spotify, or listen in full on YouTube Music.
           </p>
         </div>
 
         <div class="album-showcase reveal">
-          <!-- Vinyl Sleeve & Spinning Record -->
-          <div class="vinyl-stage" id="vinyl-stage">
+          <!-- Vinyl Sleeve -->
+          <div class="vinyl-stage is-playing" id="vinyl-stage">
             <div class="vinyl-disc" aria-hidden="true">
               <div class="vinyl-grooves"></div>
               <div class="vinyl-label">
                 <span>TAYLOR</span>
-                <small>SIDE A</small>
+                <small>AVE</small>
               </div>
               <div class="vinyl-spindle"></div>
             </div>
             <div class="album-sleeve">
-              <img src="assets/album-cover.jpg" alt="Midnight on Taylor album artwork showing a glowing streetlamp on a misty avenue at dusk" />
+              <img src="assets/album-cover.jpg" alt="Taylor Avenue streetlight artwork" />
               <div class="sleeve-gloss" aria-hidden="true"></div>
             </div>
           </div>
 
-          <!-- Interactive Tracklist -->
+          <!-- Real Spotify Player Panel -->
           <div class="tracklist-panel">
             <div class="tracklist-top">
               <div>
-                <span class="mono-label">LP &bull; 6 TRACKS &bull; 23 MIN</span>
-                <h3 class="tracklist-heading">Click any track for a studio preview</h3>
+                <span class="mono-label">NOW STREAMING &bull; SPOTIFY</span>
+                <h3 class="tracklist-heading">You Make Me a Fool — Taylor Avenue</h3>
               </div>
-              <span class="preview-chip">Interactive Audio Teaser</span>
+              <span class="preview-chip">Official Audio</span>
             </div>
 
-            <ol class="tracklist" id="tracklist">
-              <!-- Populated & wired by script.js -->
-            </ol>
+            <div class="spotify-embed-wrap">
+              <iframe
+                style="border-radius: 12px;"
+                src="https://open.spotify.com/embed/track/777zx497UN44gynnDi7W3t?utm_source=generator&theme=0"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="You Make Me a Fool by Taylor Avenue on Spotify"
+              ></iframe>
+            </div>
+
+            <p class="music-blurb">
+              Raw '90s grunge grit meets modern east coast alt-indie. Hear the studio cut above, then catch the live band sessions from SoundCheck Studios and Hofstra University below.
+            </p>
 
             <div class="album-actions">
-              <button class="btn btn-accent" id="album-play-all">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                <span>Play Preview</span>
-              </button>
-              <button class="btn btn-outline" data-open-modal="vinyl">Order 180g Amber Vinyl</button>
+              <a
+                href="https://open.spotify.com/track/777zx497UN44gynnDi7W3t"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent"
+              >
+                Open in Spotify
+              </a>
+              <a
+                href="https://music.youtube.com/playlist?list=OLAK5uy_kmou3h64e7XCaG6l-l03rqM0JQncqIGPY"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                Listen on YouTube Music
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=ksnKhZMF3i8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Full Track on YouTube
+              </a>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Earlier Releases -->
+    <!-- YouTube Videos Section (@Taylorave-Band) -->
+    <section class="section videos-section" id="videos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">ON YOUTUBE &bull; @TAYLORAVE-BAND</span>
+            <h2 class="section-title">Watch <em>Live &amp; Studio</em></h2>
+          </div>
+          <a
+            href="https://www.youtube.com/@Taylorave-Band?sub_confirmation=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent"
+          >
+            Subscribe on YouTube &rarr;
+          </a>
+        </div>
+
+        <!-- Primary 16:9 YouTube Embeds -->
+        <div class="video-grid reveal">
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/fAVk4LDB0cA"
+                title="Taylor Ave: HENDRIX WARMUP | SoundCheck Studios"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="video-meta">
+              <span class="mono-label">STUDIO SESSION &bull; 4:52</span>
+              <h3>HENDRIX WARMUP — SoundCheck Studios</h3>
+              <p>Full-band live studio jam captured at SoundCheck Studios.</p>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/ksnKhZMF3i8"
+                title="You Make Me a Fool — Taylor Avenue"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="video-meta">
+              <span class="mono-label">ORIGINAL TRACK &bull; YOUTUBE</span>
+              <h3>You Make Me a Fool — Full Track</h3>
+              <p>Original song by Taylor Avenue. Stream the full release directly on YouTube.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Featured Shorts & Live Clips Strip -->
+        <div class="clips-header reveal">
+          <span class="mono-label">LIVE CLIPS &amp; YOUTUBE SHORTS</span>
+        </div>
+
         <div class="catalog-grid reveal">
-          <article class="release-card">
-            <span class="mono-label">2025 &bull; EP</span>
-            <h4>Neon Overpass</h4>
-            <p>Four acoustic-electric vignettes recorded in a converted garage off 4th &amp; Taylor.</p>
-            <span class="release-meta">4 Tracks &bull; 15:18</span>
-          </article>
-          <article class="release-card">
-            <span class="mono-label">2024 &bull; SINGLE</span>
-            <h4>Exit 19 (Live in Studio B)</h4>
-            <p>Single-take studio film version featuring brass horn section and Rhodes electric piano.</p>
-            <span class="release-meta">Single &bull; 4:24</span>
-          </article>
-          <article class="release-card">
-            <span class="mono-label">2023 &bull; DEBUT EP</span>
-            <h4>Paper Lanterns</h4>
-            <p>The self-released debut that sparked sold-out hometown rooms across the region.</p>
-            <span class="release-meta">5 Tracks &bull; 19:05</span>
-          </article>
+          <a
+            href="https://www.youtube.com/watch?v=_GSm_flKyXU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="release-card clip-card"
+          >
+            <span class="mono-label">LIVE PERFORMANCE &bull; 1:03</span>
+            <h4>You Make Me a Fool (Live)</h4>
+            <p>Live band performance clip of Taylor Avenue's original track.</p>
+            <span class="release-meta">Watch on YouTube &rarr;</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/shorts/3ac6mQPaPLQ"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="release-card clip-card"
+          >
+            <span class="mono-label">HOFSTRA UNIVERSITY &bull; LIVE SHORT</span>
+            <h4>Live @ Hofstra University</h4>
+            <p>High-energy college set featuring "You Make Me a Fool" live on stage.</p>
+            <span class="release-meta">Watch Short &rarr;</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/watch?v=LBxQwefXvGE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="release-card clip-card"
+          >
+            <span class="mono-label">STUDIO DRUM CAM &bull; 1:13</span>
+            <h4>Hendrix Warmup — Drums</h4>
+            <p>Behind-the-kit studio warmup clip straight from rehearsal.</p>
+            <span class="release-meta">Watch on YouTube &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -276,21 +453,23 @@
       </div>
     </section>
 
-    <!-- Tour Dates Section -->
-    <section class="section tour-section" id="tour">
+    <!-- Live Shows & Recent Stops Section -->
+    <section class="section tour-section" id="shows">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">ON THE ROAD &bull; 2027</span>
-            <h2 class="section-title">Live <em>Dates</em></h2>
+            <span class="section-kicker">ON STAGE &bull; EAST COAST</span>
+            <h2 class="section-title">Live <em>History &amp; Shows</em></h2>
           </div>
 
-          <div class="filter-tabs" role="tablist" aria-label="Filter tour dates by region">
-            <button class="filter-tab active" data-region="all" role="tab" aria-selected="true">All Shows</button>
-            <button class="filter-tab" data-region="east" role="tab" aria-selected="false">East Coast</button>
-            <button class="filter-tab" data-region="midwest" role="tab" aria-selected="false">Midwest</button>
-            <button class="filter-tab" data-region="west" role="tab" aria-selected="false">West Coast</button>
-          </div>
+          <a
+            href="https://www.instagram.com/_taylorave/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent"
+          >
+            DM @_taylorave to Book a Show
+          </a>
         </div>
 
         <div class="tour-list reveal" id="tour-list">
@@ -298,7 +477,11 @@
         </div>
 
         <div class="tour-footer-note reveal">
-          <p>Don't see your city on the list? <a href="#newsletter" class="inline-link">Request a stop &amp; get presale codes &rarr;</a></p>
+          <p>
+            New show dates are announced first on
+            <a href="https://www.instagram.com/_taylorave/" target="_blank" rel="noopener noreferrer" class="inline-link">@_taylorave</a>
+            &mdash; or join the mailing list below for upcoming South Shore &amp; East Coast gigs.
+          </p>
         </div>
       </div>
     </section>
@@ -310,7 +493,7 @@
           <div class="about-media reveal">
             <figure class="photo-frame">
               <img src="assets/studio-ig.jpg" alt="Taylor Avenue recording in the studio in Westport, Massachusetts" class="studio-photo" />
-              <figcaption class="mono-label">RECORDING SESSION &bull; WESTPORT, MASSACHUSETTS</figcaption>
+              <figcaption class="mono-label">RECORDING SESSION &bull; RAILROAD PARK RECORDING CO., WESTPORT MA</figcaption>
             </figure>
           </div>
 
@@ -318,73 +501,35 @@
             <span class="section-kicker">EAST COAST INDIE &bull; PLYMOUTH, MA</span>
             <h2 class="section-title">Born on <em>Taylor Ave</em></h2>
             <p class="about-text">
-              Named after the coastal beach street in Plymouth, Massachusetts, Taylor Avenue brings raw east coast indie energy to every set—from packed house shows in Dorchester and UMass Boston to outdoor stages in Cedarville, Marshfield, and Westport.
+              Named after the iconic beach street in their hometown of Plymouth, Massachusetts, Taylor Avenue encapsulates the raw energy and rebellious spirit of the early '90s grunge scene combined with a modern alternative edge.
             </p>
             <p class="about-text">
-              Blending driving electric guitars, live studio grit, and coastal New England storytelling, the band is building its next chapter right from the South Shore.
+              From packed college nights at UMass Boston and Hofstra University to outdoor South Shore stages in Marshfield and Cedarville and tracking sessions in Westport and SoundCheck Studios, the band brings loud, live-wired authenticity everywhere they plug in.
             </p>
 
             <div class="members-grid">
               <div class="member-card">
-                <span class="mono-label">01</span>
-                <strong>Maya Lin</strong>
-                <span>Lead Vocals &amp; Rhythm Guitar</span>
+                <span class="mono-label">HOMETOWN</span>
+                <strong>Plymouth, MA</strong>
+                <span>Named after Taylor Avenue</span>
               </div>
               <div class="member-card">
-                <span class="mono-label">02</span>
-                <strong>Caleb Brooks</strong>
-                <span>Lead Guitar &amp; Backing Vocals</span>
+                <span class="mono-label">SOUND</span>
+                <strong>'90s Grunge &amp; Alt-Indie</strong>
+                <span>East Coast live energy</span>
               </div>
               <div class="member-card">
-                <span class="mono-label">03</span>
-                <strong>Devon Ortiz</strong>
-                <span>Bass &amp; Analog Synth</span>
+                <span class="mono-label">FEATURED SINGLE</span>
+                <strong>You Make Me a Fool</strong>
+                <span>Out on Spotify &amp; YouTube</span>
               </div>
               <div class="member-card">
-                <span class="mono-label">04</span>
-                <strong>Samira Patel</strong>
-                <span>Drums &amp; Percussion</span>
+                <span class="mono-label">BOOKING</span>
+                <strong>@_taylorave</strong>
+                <span>Shoot us a DM on Instagram</span>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Press Quotes Section -->
-    <section class="section press-section" id="press">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">WORD ON THE STREET</span>
-            <h2 class="section-title">Press &amp; <em>Highlights</em></h2>
-          </div>
-        </div>
-
-        <div class="quotes-grid reveal">
-          <blockquote class="quote-card">
-            <p>&ldquo;A reverb-soaked triumph that feels like driving home with the windows down at 1 a.m. Taylor Avenue makes nostalgia sound brand new.&rdquo;</p>
-            <footer>
-              <strong>THE SOUNDLINE</strong>
-              <span class="mono-label">ALBUM REVIEW &bull; 9.1/10</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="quote-card">
-            <p>&ldquo;Tight, magnetic, and effortlessly loud. Watching them command a dimly lit room feels like witnessing a band right before they blow up.&rdquo;</p>
-            <footer>
-              <strong>BACKSTAGE WEEKLY</strong>
-              <span class="mono-label">LIVE SHOWCASE</span>
-            </footer>
-          </blockquote>
-
-          <blockquote class="quote-card">
-            <p>&ldquo;Every guitar hook lands with heartache and momentum. <em>Streetlight Static</em> is an instant indie-rock staple.&rdquo;</p>
-            <footer>
-              <strong>VINYL &amp; TAPE</strong>
-              <span class="mono-label">ESSENTIAL TRACKS</span>
-            </footer>
-          </blockquote>
         </div>
       </div>
     </section>
@@ -394,9 +539,9 @@
       <div class="container">
         <div class="newsletter-banner reveal" id="newsletter">
           <div class="newsletter-copy">
-            <span class="section-kicker">STREET TEAM</span>
-            <h2 class="section-title">First to hear. <em>First in line.</em></h2>
-            <p>Sign up for early ticket presales, limited vinyl pressings, and unreleased acoustic demos straight from the band.</p>
+            <span class="section-kicker">STAY IN THE LOOP</span>
+            <h2 class="section-title">New drops. <em>Next show.</em></h2>
+            <p>Sign up to hear first when Taylor Avenue announces new releases, college shows, and South Shore gigs.</p>
           </div>
 
           <form class="newsletter-form" id="newsletter-form" novalidate>
@@ -417,8 +562,8 @@
         <div class="contact-cards reveal">
           <div class="contact-card">
             <span class="mono-label">LIVE BOOKING</span>
-            <h3>Shows &amp; Festivals</h3>
-            <p>Shoot us a DM on Instagram to book live shows, college gigs, house sets, and South Shore festivals.</p>
+            <h3>Shows &amp; College Gigs</h3>
+            <p>Shoot us a DM on Instagram to book live shows, college sets, house gigs, and South Shore festivals.</p>
             <a
               href="https://www.instagram.com/_taylorave/"
               target="_blank"
@@ -431,23 +576,33 @@
           </div>
 
           <div class="contact-card">
-            <span class="mono-label">MANAGEMENT</span>
-            <h3>General &amp; Sync</h3>
-            <p>Label inquiries, film/TV sync licensing, and partnerships.</p>
-            <button class="copy-email-btn" data-copy="mgmt@tayloravenueband.com">
-              <span>mgmt@tayloravenueband.com</span>
-              <span class="copy-tag">Copy</span>
-            </button>
+            <span class="mono-label">YOUTUBE CHANNEL</span>
+            <h3>Watch &amp; Subscribe</h3>
+            <p>Catch studio warmups from SoundCheck Studios, live clips from Hofstra University, and full tracks.</p>
+            <a
+              href="https://www.youtube.com/@Taylorave-Band"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="copy-email-btn"
+            >
+              <span>youtube.com/@Taylorave-Band</span>
+              <span class="copy-tag">Watch &rarr;</span>
+            </a>
           </div>
 
           <div class="contact-card">
-            <span class="mono-label">PRESS &amp; MEDIA</span>
-            <h3>Interviews &amp; EPK</h3>
-            <p>Press passes, high-res photos, bio sheet, and radio sessions.</p>
-            <button class="copy-email-btn" data-copy="press@tayloravenueband.com">
-              <span>press@tayloravenueband.com</span>
-              <span class="copy-tag">Copy</span>
-            </button>
+            <span class="mono-label">STREAMING</span>
+            <h3>Spotify &amp; YouTube Music</h3>
+            <p>Add "You Make Me a Fool" to your playlists and follow Taylor Avenue for upcoming releases.</p>
+            <a
+              href="https://open.spotify.com/track/777zx497UN44gynnDi7W3t"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="copy-email-btn"
+            >
+              <span>Stream on Spotify</span>
+              <span class="copy-tag">Listen &rarr;</span>
+            </a>
           </div>
         </div>
       </div>
@@ -463,30 +618,15 @@
       </div>
 
       <div class="footer-socials" aria-label="Social media">
-        <a href="https://www.instagram.com/_taylorave/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram (@_taylorave)</a>
-        <a href="#music" aria-label="Spotify">Spotify</a>
-        <a href="#music" aria-label="YouTube">YouTube</a>
-        <a href="#contact" aria-label="Booking">Booking</a>
+        <a href="https://www.instagram.com/_taylorave/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@Taylorave-Band" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://open.spotify.com/track/777zx497UN44gynnDi7W3t" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://music.youtube.com/playlist?list=OLAK5uy_kmou3h64e7XCaG6l-l03rqM0JQncqIGPY" target="_blank" rel="noopener noreferrer">YouTube Music</a>
       </div>
 
-      <p class="footer-copy mono-label">&copy; <span id="year">2026</span> TAYLOR AVENUE. ALL RIGHTS RESERVED.</p>
+      <p class="footer-copy mono-label">&copy; <span id="year">2026</span> TAYLOR AVENUE &bull; PLYMOUTH, MA</p>
     </div>
   </footer>
-
-  <!-- Ticket / Vinyl Interactive Modal -->
-  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" aria-label="Close dialog">&times;</button>
-      <span class="mono-label" id="modal-kicker">TOUR TICKETS</span>
-      <h3 class="modal-title" id="modal-title">Show Details</h3>
-      <p class="modal-body" id="modal-body"></p>
-      <div class="modal-meta" id="modal-meta"></div>
-      <div class="modal-actions">
-        <button class="btn btn-accent" id="modal-confirm-btn">Reserve / Notify Me</button>
-        <button class="btn btn-ghost" id="modal-cancel-btn">Close</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
