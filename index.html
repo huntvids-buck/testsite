@@ -291,7 +291,7 @@
       </div>
     </section>
 
-    <!-- YouTube Videos Section (@Taylorave-Band) -->
+    <!-- YouTube Videos Slider Section (@Taylorave-Band) -->
     <section class="section videos-section" id="videos">
       <div class="container">
         <div class="section-header reveal">
@@ -309,88 +309,57 @@
           </a>
         </div>
 
-        <!-- Primary 16:9 YouTube Embeds -->
-        <div class="video-grid reveal">
-          <article class="video-card">
-            <div class="video-frame">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/fAVk4LDB0cA"
-                title="Taylor Ave: HENDRIX WARMUP | SoundCheck Studios"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
+        <!-- Interactive Video Slider -->
+        <div class="video-slider reveal" id="video-slider" aria-roledescription="carousel" aria-label="Taylor Avenue YouTube videos">
+          <div class="video-slider-stage">
+            <button class="slider-arrow slider-prev" id="video-prev" aria-label="Previous video">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="video-stage-card">
+              <div class="video-frame">
+                <iframe
+                  id="video-slider-iframe"
+                  src="https://www.youtube-nocookie.com/embed/fAVk4LDB0cA?rel=0"
+                  title="Taylor Ave: HENDRIX WARMUP | SoundCheck Studios"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="video-stage-footer">
+                <div class="video-stage-info">
+                  <div class="video-stage-toprow">
+                    <span class="mono-label" id="video-slider-kicker">STUDIO SESSION &bull; 4:52</span>
+                    <span class="mono-label video-counter" id="video-slider-counter">01 / 06</span>
+                  </div>
+                  <h3 id="video-slider-title">HENDRIX WARMUP — SoundCheck Studios</h3>
+                  <p id="video-slider-desc">Full-band live studio jam captured at SoundCheck Studios.</p>
+                </div>
+
+                <a
+                  id="video-slider-link"
+                  href="https://www.youtube.com/watch?v=fAVk4LDB0cA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-outline"
+                >
+                  Open on YouTube &rarr;
+                </a>
+              </div>
             </div>
-            <div class="video-meta">
-              <span class="mono-label">STUDIO SESSION &bull; 4:52</span>
-              <h3>HENDRIX WARMUP — SoundCheck Studios</h3>
-              <p>Full-band live studio jam captured at SoundCheck Studios.</p>
-            </div>
-          </article>
 
-          <article class="video-card">
-            <div class="video-frame">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/ksnKhZMF3i8"
-                title="You Make Me a Fool — Taylor Avenue"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
-            <div class="video-meta">
-              <span class="mono-label">ORIGINAL TRACK &bull; YOUTUBE</span>
-              <h3>You Make Me a Fool — Full Track</h3>
-              <p>Original song by Taylor Avenue. Stream the full release directly on YouTube.</p>
-            </div>
-          </article>
-        </div>
+            <button class="slider-arrow slider-next" id="video-next" aria-label="Next video">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
 
-        <!-- Featured Shorts & Live Clips Strip -->
-        <div class="clips-header reveal">
-          <span class="mono-label">LIVE CLIPS &amp; YOUTUBE SHORTS</span>
-        </div>
-
-        <div class="catalog-grid reveal">
-          <a
-            href="https://www.youtube.com/watch?v=_GSm_flKyXU"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="release-card clip-card"
-          >
-            <span class="mono-label">LIVE PERFORMANCE &bull; 1:03</span>
-            <h4>You Make Me a Fool (Live)</h4>
-            <p>Live band performance clip of Taylor Avenue's original track.</p>
-            <span class="release-meta">Watch on YouTube &rarr;</span>
-          </a>
-
-          <a
-            href="https://www.youtube.com/shorts/3ac6mQPaPLQ"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="release-card clip-card"
-          >
-            <span class="mono-label">HOFSTRA UNIVERSITY &bull; LIVE SHORT</span>
-            <h4>Live @ Hofstra University</h4>
-            <p>High-energy college set featuring "You Make Me a Fool" live on stage.</p>
-            <span class="release-meta">Watch Short &rarr;</span>
-          </a>
-
-          <a
-            href="https://www.youtube.com/watch?v=LBxQwefXvGE"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="release-card clip-card"
-          >
-            <span class="mono-label">STUDIO DRUM CAM &bull; 1:13</span>
-            <h4>Hendrix Warmup — Drums</h4>
-            <p>Behind-the-kit studio warmup clip straight from rehearsal.</p>
-            <span class="release-meta">Watch on YouTube &rarr;</span>
-          </a>
+          <!-- Thumbnail Strip & Dots -->
+          <div class="video-thumbs" id="video-thumbs" role="tablist" aria-label="Choose a video">
+            <!-- Populated by script.js -->
+          </div>
         </div>
       </div>
     </section>

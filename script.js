@@ -1,8 +1,66 @@
 /* ==========================================================================
    Taylor Avenue — Official Website Scripts
+   - Interactive YouTube Video Slider (@Taylorave-Band)
    - Real show highlights list (East Coast / Massachusetts)
    - Sticky header, mobile navigation drawer, newsletter & scroll reveal
    ========================================================================== */
+
+const YOUTUBE_VIDEOS = [
+  {
+    id: 'fAVk4LDB0cA',
+    kicker: 'STUDIO SESSION • 4:52',
+    duration: '4:52',
+    title: 'HENDRIX WARMUP — SoundCheck Studios',
+    shortTitle: 'Hendrix Warmup (Studio)',
+    desc: 'Full-band live studio jam captured at SoundCheck Studios.',
+    url: 'https://www.youtube.com/watch?v=fAVk4LDB0cA'
+  },
+  {
+    id: 'ksnKhZMF3i8',
+    kicker: 'ORIGINAL TRACK • YOUTUBE',
+    duration: 'FULL',
+    title: 'You Make Me a Fool — Full Track',
+    shortTitle: 'You Make Me a Fool',
+    desc: 'Original track by Taylor Avenue. Stream the full studio cut right here.',
+    url: 'https://www.youtube.com/watch?v=ksnKhZMF3i8'
+  },
+  {
+    id: '_GSm_flKyXU',
+    kicker: 'LIVE PERFORMANCE • 1:03',
+    duration: '1:03',
+    title: 'You Make Me a Fool (Live Performance)',
+    shortTitle: 'You Make Me a Fool (Live)',
+    desc: 'Live band performance clip of Taylor Avenue playing their original single.',
+    url: 'https://www.youtube.com/watch?v=_GSm_flKyXU'
+  },
+  {
+    id: '3ac6mQPaPLQ',
+    kicker: 'HOFSTRA UNIVERSITY • 0:27',
+    duration: '0:27',
+    title: 'You Make Me a Fool @ Hofstra University',
+    shortTitle: 'Live @ Hofstra Univ.',
+    desc: 'High-energy college set live on stage at Hofstra University.',
+    url: 'https://www.youtube.com/shorts/3ac6mQPaPLQ'
+  },
+  {
+    id: 'LBxQwefXvGE',
+    kicker: 'STUDIO DRUM CAM • 1:13',
+    duration: '1:13',
+    title: 'Hendrix Warmup — Drums',
+    shortTitle: 'Hendrix Warmup Drums',
+    desc: 'Behind-the-kit studio drum warmup clip from rehearsal.',
+    url: 'https://www.youtube.com/watch?v=LBxQwefXvGE'
+  },
+  {
+    id: 'lypXMTZPw1Y',
+    kicker: 'LIVE SHORT • 0:27',
+    duration: '0:27',
+    title: 'Taylor Avenue @ Hofstra University',
+    shortTitle: 'Hofstra Show Clip',
+    desc: 'Crowd and stage energy from the Hofstra University live performance.',
+    url: 'https://www.youtube.com/shorts/lypXMTZPw1Y'
+  }
+];
 
 const SHOW_HIGHLIGHTS = [
   {
@@ -64,6 +122,94 @@ const emailInput = document.getElementById('email-input');
 const formStatus = document.getElementById('form-status');
 const toastEl = document.getElementById('toast');
 
+/* ==========================================================================
+   YouTube Video Slider Logic
+   ========================================================================== */
+const videoIframe = document.getElementById('video-slider-iframe');
+const videoKicker = document.getElementById('video-slider-kicker');
+const videoCounter = document.getElementById('video-slider-counter');
+const videoTitle = document.getElementById('video-slider-title');
+const videoDesc = document.getElementById('video-slider-desc');
+const videoLink = document.getElementById('video-slider-link');
+const videoThumbsEl = document.getElementById('video-thumbs');
+const videoPrevBtn = document.getElementById('video-prev');
+const videoNextBtn = document.getElementById('video-next');
+const videoSliderEl = document.getElementById('video-slider');
+
+let currentVideoIndex = 0;
+
+function renderVideoThumbs() {
+  if (!videoThumbsEl) return;
+  videoThumbsEl.innerHTML = YOUTUBE_VIDEOS.map((vid, idx) => `
+    <button
+      type="button"
+      class="video-thumb ${idx === currentVideoIndex ? 'active' : ''}"
+      data-video-index="${idx}"
+      role="tab"
+      aria-selected="${idx === currentVideoIndex}"
+      aria-label="Play ${vid.title}"
+    >
+      <div class="video-thumb-img-wrap">
+        <img src="https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.shortTitle}" loading="lazy" />
+        <span class="video-thumb-badge">${vid.duration}</span>
+      </div>
+      <span class="video-thumb-title">${vid.shortTitle}</span>
+    </button>
+  `).join('');
+
+  videoThumbsEl.querySelectorAll('.video-thumb').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setVideoSlide(Number(btn.dataset.videoIndex));
+    });
+  });
+}
+
+function setVideoSlide(index) {
+  const total = YOUTUBE_VIDEOS.length;
+  currentVideoIndex = ((index % total) + total) % total;
+  const vid = YOUTUBE_VIDEOS[currentVideoIndex];
+
+  if (videoIframe) {
+    videoIframe.src = `https://www.youtube-nocookie.com/embed/${vid.id}?rel=0`;
+    videoIframe.title = vid.title;
+  }
+  if (videoKicker) videoKicker.textContent = vid.kicker;
+  if (videoCounter) {
+    videoCounter.textContent = `${String(currentVideoIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  }
+  if (videoTitle) videoTitle.textContent = vid.title;
+  if (videoDesc) videoDesc.textContent = vid.desc;
+  if (videoLink) videoLink.href = vid.url;
+
+  renderVideoThumbs();
+}
+
+if (videoPrevBtn) {
+  videoPrevBtn.addEventListener('click', () => setVideoSlide(currentVideoIndex - 1));
+}
+if (videoNextBtn) {
+  videoNextBtn.addEventListener('click', () => setVideoSlide(currentVideoIndex + 1));
+}
+
+if (videoSliderEl) {
+  // Touch swipe support on mobile
+  let touchStartX = 0;
+  videoSliderEl.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  videoSliderEl.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      setVideoSlide(dx < 0 ? currentVideoIndex + 1 : currentVideoIndex - 1);
+    }
+  }, { passive: true });
+}
+
+renderVideoThumbs();
+
+/* ==========================================================================
+   Toast, Show Highlights, Newsletter, Header & Scroll Reveal
+   ========================================================================== */
 let toastTimer = null;
 function showToast(message) {
   if (!toastEl) return;
@@ -73,7 +219,6 @@ function showToast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000);
 }
 
-/* Render Real Show & Session Highlights */
 if (tourListEl) {
   tourListEl.innerHTML = SHOW_HIGHLIGHTS.map((show) => `
     <div class="tour-row">
@@ -97,7 +242,6 @@ if (tourListEl) {
   `).join('');
 }
 
-/* Newsletter Form */
 if (newsletterForm && emailInput && formStatus) {
   newsletterForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -113,7 +257,6 @@ if (newsletterForm && emailInput && formStatus) {
   });
 }
 
-/* Header Scroll State & Mobile Drawer */
 window.addEventListener('scroll', () => {
   header.classList.toggle('scrolled', window.scrollY > 36);
 }, { passive: true });
@@ -136,7 +279,6 @@ if (menuToggle && mobileDrawer) {
   });
 }
 
-/* Scroll Reveal */
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -148,7 +290,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-/* Footer Year */
 const yearEl = document.getElementById('year');
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
