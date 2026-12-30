@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taylor Avenue — Official Website</title>
+  <meta name="description" content="Official website of Taylor Avenue. Stream the new album Midnight on Taylor, explore 2027 tour dates, watch live sessions, and get in touch for booking." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0A09'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23E58A3E' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23E58A3E'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%230B0A09'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle analog film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Taylor Avenue Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">TAYLOR AVENUE</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#music">Music</a>
+        <a href="#tour">Tour</a>
+        <a href="#about">The Band</a>
+        <a href="#press">Press</a>
+        <a href="#contact">Booking</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#music" class="btn btn-sm btn-accent">Listen Now</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#music" class="mobile-link">Music</a>
+      <a href="#tour" class="mobile-link">Tour Dates</a>
+      <a href="#about" class="mobile-link">The Band</a>
+      <a href="#press" class="mobile-link">Press</a>
+      <a href="#contact" class="mobile-link">Booking &amp; Contact</a>
+      <a href="#newsletter" class="btn btn-accent mobile-cta">Join Street Team</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media">
+        <img
+          src="assets/hero-band.jpg"
+          alt="Taylor Avenue standing along a twilight street illuminated by amber streetlamps"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>NEW ALBUM OUT NOW &bull; MIDNIGHT ON TAYLOR</span>
+          </div>
+
+          <h1 class="hero-title">
+            Taylor <em>Avenue</em>
+          </h1>
+
+          <p class="hero-subtitle">
+            Warm tube amps, late-night storytelling, and reverb-drenched indie rock born under amber streetlights.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#music" class="btn btn-accent btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              Stream the Album
+            </a>
+            <a href="#tour" class="btn btn-ghost btn-lg">
+              2027 Tour Dates
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating Hero Audio Preview Bar -->
+        <div class="hero-player" role="region" aria-label="Featured track preview">
+          <button class="play-circle" id="hero-play-btn" aria-label="Play featured track Midnight on Taylor">
+            <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          </button>
+
+          <div class="hero-player-meta">
+            <span class="mono-label">FEATURED PREVIEW</span>
+            <div class="hero-track-row">
+              <strong id="hero-track-title">01. Streetlight Static</strong>
+              <span class="mono-time" id="hero-track-time">0:00 / 3:42</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="hero-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="eq-bars" id="hero-eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#music" class="scroll-cue" aria-label="Scroll to music section">
+        <span class="mono-label">SCROLL</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Streaming Ticker / Platform Strip -->
+    <section class="platform-strip" aria-label="Streaming platforms">
+      <div class="container platform-strip-inner">
+        <span class="mono-label">STREAM EVERYWHERE</span>
+        <div class="platform-links">
+          <a href="#music" class="platform-pill" data-platform="Spotify">Spotify</a>
+          <a href="#music" class="platform-pill" data-platform="Apple Music">Apple Music</a>
+          <a href="#music" class="platform-pill" data-platform="YouTube Music">YouTube</a>
+          <a href="#music" class="platform-pill" data-platform="Bandcamp">Bandcamp</a>
+          <a href="#music" class="platform-pill" data-platform="Vinyl LP">Vinyl LP</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music / Album Section -->
+    <section class="section music-section" id="music">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">DISCOGRAPHY &bull; 2026 LP</span>
+            <h2 class="section-title">Midnight on <em>Taylor</em></h2>
+          </div>
+          <p class="section-lead">
+            Recorded live to two-inch tape over eleven rainy nights. Six tracks of driving guitars, analog synths, and stories from the last train home.
+          </p>
+        </div>
+
+        <div class="album-showcase reveal">
+          <!-- Vinyl Sleeve & Spinning Record -->
+          <div class="vinyl-stage" id="vinyl-stage">
+            <div class="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span>TAYLOR</span>
+                <small>SIDE A</small>
+              </div>
+              <div class="vinyl-spindle"></div>
+            </div>
+            <div class="album-sleeve">
+              <img src="assets/album-cover.jpg" alt="Midnight on Taylor album artwork showing a glowing streetlamp on a misty avenue at dusk" />
+              <div class="sleeve-gloss" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Tracklist -->
+          <div class="tracklist-panel">
+            <div class="tracklist-top">
+              <div>
+                <span class="mono-label">LP &bull; 6 TRACKS &bull; 23 MIN</span>
+                <h3 class="tracklist-heading">Click any track for a studio preview</h3>
+              </div>
+              <span class="preview-chip">Interactive Audio Teaser</span>
+            </div>
+
+            <ol class="tracklist" id="tracklist">
+              <!-- Populated & wired by script.js -->
+            </ol>
+
+            <div class="album-actions">
+              <button class="btn btn-accent" id="album-play-all">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                <span>Play Preview</span>
+              </button>
+              <button class="btn btn-outline" data-open-modal="vinyl">Order 180g Amber Vinyl</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Earlier Releases -->
+        <div class="catalog-grid reveal">
+          <article class="release-card">
+            <span class="mono-label">2025 &bull; EP</span>
+            <h4>Neon Overpass</h4>
+            <p>Four acoustic-electric vignettes recorded in a converted garage off 4th &amp; Taylor.</p>
+            <span class="release-meta">4 Tracks &bull; 15:18</span>
+          </article>
+          <article class="release-card">
+            <span class="mono-label">2024 &bull; SINGLE</span>
+            <h4>Exit 19 (Live in Studio B)</h4>
+            <p>Single-take studio film version featuring brass horn section and Rhodes electric piano.</p>
+            <span class="release-meta">Single &bull; 4:24</span>
+          </article>
+          <article class="release-card">
+            <span class="mono-label">2023 &bull; DEBUT EP</span>
+            <h4>Paper Lanterns</h4>
+            <p>The self-released debut that sparked sold-out hometown rooms across the region.</p>
+            <span class="release-meta">5 Tracks &bull; 19:05</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tour Dates Section -->
+    <section class="section tour-section" id="tour">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">ON THE ROAD &bull; 2027</span>
+            <h2 class="section-title">Live <em>Dates</em></h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter tour dates by region">
+            <button class="filter-tab active" data-region="all" role="tab" aria-selected="true">All Shows</button>
+            <button class="filter-tab" data-region="east" role="tab" aria-selected="false">East Coast</button>
+            <button class="filter-tab" data-region="midwest" role="tab" aria-selected="false">Midwest</button>
+            <button class="filter-tab" data-region="west" role="tab" aria-selected="false">West Coast</button>
+          </div>
+        </div>
+
+        <div class="tour-list reveal" id="tour-list">
+          <!-- Populated by script.js -->
+        </div>
+
+        <div class="tour-footer-note reveal">
+          <p>Don't see your city on the list? <a href="#newsletter" class="inline-link">Request a stop &amp; get presale codes &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / The Band Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <figure class="photo-frame">
+              <img src="assets/live-stage.jpg" alt="Taylor Avenue performing live under warm golden stage lights" />
+              <figcaption class="mono-label">LIVE AT THE MARQUEE ROOM &bull; 35MM FILM</figcaption>
+            </figure>
+          </div>
+
+          <div class="about-copy reveal">
+            <span class="section-kicker">OUR STORY</span>
+            <h2 class="section-title">Four Friends, One <em>Avenue</em></h2>
+            <p class="about-text">
+              Taylor Avenue began in a second-floor rehearsal loft overlooking the avenue that gave the band its name. Blending chiming electric guitars, driving rhythm sections, and chorus-ready melodies, the four-piece builds songs made for midnight highways and crowded club floors alike.
+            </p>
+            <p class="about-text">
+              After cutting their teeth in packed basement shows and festival side stages, the band spent the past year crafting <em>Midnight on Taylor</em>—their most widescreen, intimate record yet.
+            </p>
+
+            <div class="members-grid">
+              <div class="member-card">
+                <span class="mono-label">01</span>
+                <strong>Maya Lin</strong>
+                <span>Lead Vocals &amp; Rhythm Guitar</span>
+              </div>
+              <div class="member-card">
+                <span class="mono-label">02</span>
+                <strong>Caleb Brooks</strong>
+                <span>Lead Guitar &amp; Backing Vocals</span>
+              </div>
+              <div class="member-card">
+                <span class="mono-label">03</span>
+                <strong>Devon Ortiz</strong>
+                <span>Bass &amp; Analog Synth</span>
+              </div>
+              <div class="member-card">
+                <span class="mono-label">04</span>
+                <strong>Samira Patel</strong>
+                <span>Drums &amp; Percussion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Press Quotes Section -->
+    <section class="section press-section" id="press">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">WORD ON THE STREET</span>
+            <h2 class="section-title">Press &amp; <em>Highlights</em></h2>
+          </div>
+        </div>
+
+        <div class="quotes-grid reveal">
+          <blockquote class="quote-card">
+            <p>&ldquo;A reverb-soaked triumph that feels like driving home with the windows down at 1 a.m. Taylor Avenue makes nostalgia sound brand new.&rdquo;</p>
+            <footer>
+              <strong>THE SOUNDLINE</strong>
+              <span class="mono-label">ALBUM REVIEW &bull; 9.1/10</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p>&ldquo;Tight, magnetic, and effortlessly loud. Watching them command a dimly lit room feels like witnessing a band right before they blow up.&rdquo;</p>
+            <footer>
+              <strong>BACKSTAGE WEEKLY</strong>
+              <span class="mono-label">LIVE SHOWCASE</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p>&ldquo;Every guitar hook lands with heartache and momentum. <em>Streetlight Static</em> is an instant indie-rock staple.&rdquo;</p>
+            <footer>
+              <strong>VINYL &amp; TAPE</strong>
+              <span class="mono-label">ESSENTIAL TRACKS</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter & Booking Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="newsletter-banner reveal" id="newsletter">
+          <div class="newsletter-copy">
+            <span class="section-kicker">STREET TEAM</span>
+            <h2 class="section-title">First to hear. <em>First in line.</em></h2>
+            <p>Sign up for early ticket presales, limited vinyl pressings, and unreleased acoustic demos straight from the band.</p>
+          </div>
+
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="email-input" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="email-input"
+              name="email"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+            />
+            <button type="submit" class="btn btn-accent">Join List</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="contact-cards reveal">
+          <div class="contact-card">
+            <span class="mono-label">LIVE BOOKING</span>
+            <h3>Shows &amp; Festivals</h3>
+            <p>Routing inquiries, club dates, university shows, and festival slots.</p>
+            <button class="copy-email-btn" data-copy="booking@tayloravenueband.com">
+              <span>booking@tayloravenueband.com</span>
+              <span class="copy-tag">Copy</span>
+            </button>
+          </div>
+
+          <div class="contact-card">
+            <span class="mono-label">MANAGEMENT</span>
+            <h3>General &amp; Sync</h3>
+            <p>Label inquiries, film/TV sync licensing, and partnerships.</p>
+            <button class="copy-email-btn" data-copy="mgmt@tayloravenueband.com">
+              <span>mgmt@tayloravenueband.com</span>
+              <span class="copy-tag">Copy</span>
+            </button>
+          </div>
+
+          <div class="contact-card">
+            <span class="mono-label">PRESS &amp; MEDIA</span>
+            <h3>Interviews &amp; EPK</h3>
+            <p>Press passes, high-res photos, bio sheet, and radio sessions.</p>
+            <button class="copy-email-btn" data-copy="press@tayloravenueband.com">
+              <span>press@tayloravenueband.com</span>
+              <span class="copy-tag">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>TAYLOR AVENUE</span>
+      </div>
+
+      <div class="footer-socials" aria-label="Social media">
+        <a href="#top" aria-label="Instagram">Instagram</a>
+        <a href="#top" aria-label="Spotify">Spotify</a>
+        <a href="#top" aria-label="YouTube">YouTube</a>
+        <a href="#top" aria-label="TikTok">TikTok</a>
+      </div>
+
+      <p class="footer-copy mono-label">&copy; <span id="year">2026</span> TAYLOR AVENUE. ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <!-- Ticket / Vinyl Interactive Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">&times;</button>
+      <span class="mono-label" id="modal-kicker">TOUR TICKETS</span>
+      <h3 class="modal-title" id="modal-title">Show Details</h3>
+      <p class="modal-body" id="modal-body"></p>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-actions">
+        <button class="btn btn-accent" id="modal-confirm-btn">Reserve / Notify Me</button>
+        <button class="btn btn-ghost" id="modal-cancel-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
